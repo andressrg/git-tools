@@ -170,6 +170,7 @@ Safety Features
 """
 
 import re
+import shlex
 import subprocess
 from dataclasses import dataclass
 
@@ -320,7 +321,7 @@ def squash_first_pr(pr_info: PRInfo, base_branch: str) -> str:
     msg = click.prompt("Commit message", default=default_msg)
 
     # Commit
-    run_cmd(f"git commit -m {subprocess.shlex.quote(msg)}")
+    run_cmd(f"git commit -m {shlex.quote(msg)}")
 
     click.echo(f"Done squashing PR #{pr_info.pr_number} (not pushed yet)")
     return msg
@@ -373,7 +374,7 @@ def squash_subsequent_pr(
     msg = click.prompt("Commit message", default=default_msg)
 
     # Commit
-    run_cmd(f"git commit -m {subprocess.shlex.quote(msg)}")
+    run_cmd(f"git commit -m {shlex.quote(msg)}")
 
     click.echo(f"Done squashing PR #{pr_info.pr_number} (not pushed yet)")
     return msg
